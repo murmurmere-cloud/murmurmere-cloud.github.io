@@ -22,6 +22,13 @@ const SITE = {
     ["itch.io", "https://jukas.itch.io"],
   ],
 
+  // The Contact me box at the end of the game pages and the Work page. The button writes to the email above, the icons are the links above.
+  // contactMark: the words with the yellow highlighter. They must also be in contactText, letter for letter. "" = no highlighter.
+  contactTitle: "Contact me",
+  contactText: "I'm looking for an internship as a 2D artist / illustrator. If you think I'd fit your team, send me an email. I'd love to hear about your game.",
+  contactMark: "an internship as a 2D artist / illustrator",
+  contactButton: "Email me",
+
   // The words in the menu at the top.
   menu: { home: "Home", games: "Games", work: "Work", contact: "Contact" },
 

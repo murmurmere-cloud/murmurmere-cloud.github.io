@@ -57,6 +57,12 @@ const home = () => `<main class="home">
 </main>`;
 
 const landing = (file, wide, at) => `<div class="landing${wide ? " wide" : ""}"${at ? ` style="left:${at[0]}%;top:${at[1]}%;width:${at[2]}%"` : ""}>${stickerHTML(file)}</div>`;
+// The box at the end of the game pages and the Work page.
+const contactText = () => (SITE.contactMark ? SITE.contactText.replace(SITE.contactMark, (words) => `<mark>${words}</mark>`) : SITE.contactText)
+  .replace(/ (?=:\S+$)/, "\u00a0"); // a smiley at the end never sits on a line of its own
+const contact = () => !SITE.contactTitle ? "" : `<section class="contact" aria-label="${attr(SITE.contactTitle)}">
+  <h2>${SITE.contactTitle}</h2><p>${contactText()}</p>
+  <div class="ends"><a class="send" href="${mail}">${SITE.contactButton}</a><ul>${SITE.links.filter(([n, u]) => u && ICONS[n]).map(icon).join("")}</ul></div></section>`;
 const more = (now) => {
   const keys = SITE.tabs.filter((k) => k !== now);
   return `<nav class="more" aria-label="More projects"><h2>More projects</h2>${tabs(keys)}</nav>`;
@@ -72,7 +78,7 @@ function project(key) {
       ${p.play ? `<a class="btn" href="${p.play[1]}" ${outside}>${p.play[0]}</a>` : ""}</div></div>
     ${p.sections.map((s) => `<section class="part"><div class="sheet"><h2>${s.title}</h2>${s.text.map((t) => `<p>${t}</p>`).join("")}</div>
       <div class="shots">${s.art.map(shot).join("")}</div></section>`).join("")}
-  </article>${more(key)}</main>`;
+  </article>${contact()}${more(key)}</main>`;
 }
 
 // The Work page: client work first, then personal drawings.
@@ -85,7 +91,7 @@ const client = (key, i) => {
 const work = () => `<main class="page">${CLIENT.projects.map(client).join("")}
   <section class="own">${landing(PERSONAL.sticker, true)}
   <div class="sheet lead"><div><h2>${PERSONAL.name}</h2><p>${PERSONAL.line}</p></div></div>
-  <div class="gallery">${PERSONAL.art.map(shot).join("")}</div></section>${more()}</main>`;
+  <div class="gallery">${PERSONAL.art.map(shot).join("")}</div></section>${contact()}${more()}</main>`;
 
 // The picture on the flyer shows whichever game you are holding.
 function look(key) {
@@ -225,13 +231,13 @@ addEventListener("keydown", (e) => {
   else if (last !== "home") location.hash = "home";
 });
 
-// The menu: Contact goes down to the email, a link to the page you are on goes to the top.
+// The menu: Contact goes down to the Contact me box, or to the email on Home. A link to the page you are on goes to the top.
 document.addEventListener("click", (e) => {
   const menu = $(".games"), a = e.target.closest('a[href^="#"]');
   if (menu.open && !e.target.closest("summary")) menu.open = false;
   if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const behavior = calm.matches ? "auto" : "smooth";
-  if (a.hash === "#contact") { e.preventDefault(); $(".foot").scrollIntoView({ behavior }); $(".foot a").focus({ preventScroll: true, focusVisible: false }); }
+  if (a.hash === "#contact") { e.preventDefault(); const to = $(".contact") || $(".foot"); to.scrollIntoView({ behavior }); $("a", to).focus({ preventScroll: true, focusVisible: false }); }
   else if (a.hash === (location.hash || "#home")) { e.preventDefault(); scrollTo({ top: 0, behavior }); }
 });
 show(false);
