@@ -262,7 +262,6 @@ const PROJECTS = {
       ["Status", "In progress"],
     ],
     cover: { src: ART + "home-2026-12-30-1.webp", w: 1920, h: 1080, alt: "Pavroyage Saga banner with the two heroes" },
-    logoAt: [76.5, 46.5, 43],
     sections: [
       {
         title: "Two heroes, one script",
