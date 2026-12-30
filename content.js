@@ -170,6 +170,7 @@ const PROJECTS = {
     ],
     play: ["Play in browser", "https://siameseoperator.itch.io/heatwave-frenzy"],
     cover: { src: ART + "home-2026-12-30-2.webp", w: 1920, h: 800, alt: "Gameplay: driving down a summer road between microgames" },
+    hero: { src: ART + "heatwave-cover.webp", video: ART + "heatwave-cover.mp4", w: 1280, h: 720, alt: "Gameplay: driving down a summer road between microgames" },
     sections: [
       {
         title: "The traffic light microgame",
@@ -217,6 +218,7 @@ const PROJECTS = {
     ],
     play: ["Play in browser", "https://kaori20114.itch.io/dg-is-a-game"],
     cover: { src: ART + "home-2026-12-30-3.webp", w: 1920, h: 800, alt: "Gameplay: the player meets friends on campus" },
+    hero: { src: ART + "dg-cover.webp", video: ART + "dg-cover.mp4", w: 1280, h: 630, alt: "Gameplay: the player meets friends on campus" },
     sections: [
       {
         title: "Early concept art",
